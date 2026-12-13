@@ -82,15 +82,16 @@ const world=new THREE.Group();scene.add(world);
 for(const [x,y,z,r,c] of [[-38,-2,-52,24,0x7d9b78],[2,-1,-58,30,0x6d8f70],[42,2,-52,27,0x5f8264],[-22,-3,-38,17,0x6c945f],[27,0,-38,19,0x5d8756]])
  sph(world,r,mat(c),x,y,z,1.35,.48,.55).castShadow=false;
 // tanah bertingkat: padang bawah kiri, bukit atas kanan, bank belakang kunci
-box(world,34,1.4,22,M.grass,-20,.35,-10);              // meadow bawah (top 1.05)
-box(world,36,4.4,24,M.grass,23,1.75,-11);              // bukit atas (top 3.95)
-box(world,15,5.6,7.5,M.grass,0,1.8,-6.4);              // bank kunci belakang top 4.6
-box(world,15.4,.22,3.4,M.path,0,4.68,-4.1);            // towpath atas dinding
+box(world,34,1.4,16,M.grass,-20,.35,-11.5);              // meadow bawah (top 1.05)
+box(world,36,4.4,16,M.grass,23,1.75,-11.5);              // bukit atas (top 3.95)
+box(world,19.5,5.6,7.5,M.stone,0,1.8,-6.4);box(world,19.5,.25,7.5,M.grass,0,4.68,-6.4);
+{const g=new THREE.Mesh(new THREE.PlaneGeometry(160,80),M.grass);g.rotation.x=-Math.PI/2;g.position.set(0,-2.02,6);g.receiveShadow=true;world.add(g)}              // bank kunci belakang top 4.6
+box(world,19.9,.22,3.4,M.path,0,4.68,-4.1);            // towpath atas dinding
 box(world,20,.18,2.6,M.path,-15,1.12,-4.2);
 box(world,20,.18,2.6,M.path,15,4.02,-4.2);
 // lereng rumput menyambung tingkat (bidang miring besar)
-box(world,10,.5,12,M.grass,-9,2.2,-11,0,0,.38);
-box(world,9,.5,12,M.grass,9.5,3.4,-12,0,0,.16);
+box(world,10,.5,9,M.grass,-9,2.2,-12,0,0,.38);
+box(world,9,.5,9,M.grass,9.5,3.4,-12.5,0,0,.16);
 // dinding belakang kunci + coping + menara gerbang batu
 box(world,13.2,5.8,1.1,M.stone,0,1.75,-2.75);
 box(world,13.6,.38,1.5,M.cream,0,4.78,-2.75);
@@ -98,7 +99,7 @@ for(const gx of[-6.35,6.35]){box(world,1.25,6.6,1.7,M.stone,gx,2.05,-2.7);box(wo
  box(world,1.25,6.6,1.5,M.stone,gx,2.05,2.75);box(world,1.6,.42,1.85,M.cream,gx,5.5,2.75)}
 // dinding depan cutaway rendah: rim batu + rumput depan (air terbaca)
 box(world,13.2,1.0,.9,M.stone,0,-.85,2.8); box(world,13.6,.3,1.2,M.cream,0,-.25,2.8);
-box(world,56,.7,7,M.grass,0,-1.55,7.2);
+box(world,56,.7,6,M.grass,0,-2.35,9.0);
 // tepi kanal bawah/atas
 for(const [x,y] of [[-15,.55],[15,3.25]]){box(world,18,1.5,.9,M.stone,x,y-.35,-2.75);box(world,18,.28,1.2,M.cream,x,y+.48,-2.75);
  box(world,18,.8,.8,M.stone,x,y-1.05,2.8)}
@@ -139,18 +140,18 @@ const waterLow=waterMesh(19,5.2);waterLow.position.set(-15.5,.3,0);
 const waterUp=waterMesh(19,5.2);waterUp.position.set(15.5,3.0,0);
 const waterLock=waterMesh(12.4,5.0);waterLock.position.set(0,.3,0);
 const waterFront=new THREE.Mesh(new THREE.PlaneGeometry(12.4,1),
- new THREE.MeshStandardMaterial({color:0x1c74a8,map:waterT,transparent:true,opacity:.82,roughness:.3,side:THREE.DoubleSide}));
+ new THREE.MeshStandardMaterial({color:0xc4e6f4,map:waterT,transparent:true,opacity:.82,roughness:.3,side:THREE.DoubleSide}));
 waterFront.position.set(0,0,2.42);world.add(waterFront);
 const waterLine=box(world,12.4,.09,.08,mat(0xd9f2ff),0,.3,2.48);
 // buih/pusaran/aliran
 const foam=[];
-for(let i=0;i<26;i++){const o=sph(world,.09+rnd()*.13,mat(0xeaf7ff,{roughness:.4}),0,-9,0,1.4,.45,1);o.castShadow=false;foam.push(o)}
+for(let i=0;i<26;i++){const o=sph(world,.07+rnd()*.09,mat(0xeaf7ff,{roughness:.4}),0,-9,0,1.4,.45,1);o.castShadow=false;foam.push(o)}
 const rings=[];
 for(let i=0;i<5;i++){const o=new THREE.Mesh(new THREE.TorusGeometry(.5,.045,6,28),
  new THREE.MeshBasicMaterial({color:0xe4f5ff,transparent:true,opacity:.8}));
  o.rotation.x=Math.PI/2;world.add(o);rings.push(o)}
 const stream=[];
-for(let i=0;i<34;i++){const o=sph(world,.07+rnd()*.08,mat(i%3?0x9fd4ee:0xeaf7ff),0,-9,0,1,1.8,1);o.castShadow=false;stream.push(o)}
+for(let i=0;i<34;i++){const o=sph(world,.05+rnd()*.06,mat(i%3?0x7fc4e8:0xeaf7ff),0,-9,0,1,1.8,1);o.castShadow=false;stream.push(o)}
 // ---------- pintu raksasa + balok ----------
 function gate(gx,dir){ // dir -1 pintu bawah (kiri), +1 atas
  const doors=[];
@@ -191,7 +192,7 @@ const wheel=new THREE.Group();wheel.position.copy(wheelC);world.add(wheel);
 const rim=new THREE.Mesh(new THREE.TorusGeometry(1.18,.1,10,36),M.darkWood);rim.castShadow=true;wheel.add(rim);
 const rim2=new THREE.Mesh(new THREE.TorusGeometry(.72,.055,8,28),M.iron);wheel.add(rim2);
 for(let i=0;i<8;i++){const a=i*Math.PI/4;const s=cyl(wheel,.055,.055,2.3,M.wood,0,0,0,0,0,a+Math.PI/2);if(i>3)s.visible=false;
- const peg=cyl(wheel,.065,.065,.55,i%2?M.darkWood:M.red,Math.cos(a)*1.18,Math.sin(a)*1.18,.28,Math.PI/2,0,0)}
+ const peg=cyl(wheel,.065,.065,.55,M.red,Math.cos(a)*1.18,Math.sin(a)*1.18,.28,Math.PI/2,0,0)}
 cyl(wheel,.2,.2,.5,M.iron,0,0,0,Math.PI/2,0,0);
 // katup/sluice merah di rangka samping roda, terangkat bersama roda
 const sluice=new THREE.Group();sluice.position.set(6.15,4.6,-3.7);world.add(sluice);
@@ -200,13 +201,13 @@ box(sluice,1.0,.16,.2,M.iron,0,2.02,0);
 const paddle=box(sluice,.78,1.05,.12,M.red,0,.55,.08);
 const chain=cyl(world,.025,.025,1,M.iron,0,-9,0);
 // tuas katup bawah
-const leverP=V(-4.35,5.05,-3.55);
+const leverP=V(-4.6,5.05,-3.55);
 box(world,1.15,.55,.7,M.stone,leverP.x,4.82,leverP.z);
 const leverArm=cyl(world,.06,.075,1,M.iron,0,-9,0);
 const leverKnob=sph(world,.16,M.red,0,-9,0);
 const lever2P=V(-4.35,5.05,-3.55);
-function leverEnd(a){return V(leverP.x+Math.cos(a)*1.65,leverP.y+Math.sin(a)*1.65,leverP.z+.25)}
-function setLever(a){const e=leverEnd(a);setCyl(leverArm,V(leverP.x,leverP.y,leverP.z+.25),e);leverKnob.position.copy(e);return e}
+function leverEnd(a){return V(leverP.x+Math.cos(a)*1.95,leverP.y+Math.sin(a)*1.95,leverP.z+.55)}
+function setLever(a){const e=leverEnd(a);setCyl(leverArm,V(leverP.x,leverP.y,leverP.z+.55),e);leverKnob.position.copy(e);return e}
 // ---------- perahu muatan ----------
 const boat=new THREE.Group();world.add(boat);
 {const sh=new THREE.Shape();
@@ -216,14 +217,15 @@ const boat=new THREE.Group();world.add(boat);
  hull.position.z=-.95;hull.castShadow=true;hull.receiveShadow=true;boat.add(hull);
  const stripe=new THREE.Mesh(new THREE.ExtrudeGeometry((()=>{const s=new THREE.Shape();
   s.moveTo(-3.55,.62);s.lineTo(3.55,.62);s.lineTo(3.72,.86);s.lineTo(-3.68,.8);s.closePath();return s})(),
-  {depth:2.02,bevelEnabled:false}),M.red);stripe.position.z=-1.01;boat.add(stripe);
- box(boat,6.5,.14,1.75,M.darkWood,0,.7,0);
+  {depth:.07,bevelEnabled:false}),M.red);stripe.position.z=.98;boat.add(stripe);
+ box(boat,6.5,.14,1.75,M.wood,0,.7,0);box(boat,6.7,.12,.14,M.darkWood,0,.8,1.0);box(boat,6.7,.12,.14,M.darkWood,0,.8,-1.0);
  // kabin kecil belakang + cerobong
  box(boat,1.35,.95,1.35,M.cream,-2.35,1.2,-.1);box(boat,1.6,.16,1.6,mat(0xffffff,{map:roofT}),-2.35,1.78,-.1);
  box(boat,.5,.5,.08,mat(0x2c4a5c),-2.35,1.3,.62);cyl(boat,.09,.09,.6,M.iron,-2.85,2.0,-.35);
  // karung + tong + peti (muatan terbaca)
  const sack=mat(0xc8a878),sack2=mat(0xb08d5e);
- for(let i=0;i<9;i++)sph(boat,.42,i%2?sack:sack2,-.7+(i%3)*.82,.98+Math.floor(i/6)*.55,-.45+Math.floor(i/3)%2*.85,1.15,.78,.9);
+ for(let i=0;i<9;i++){const sx=-.7+(i%3)*.82,sy=.98+Math.floor(i/6)*.55,sz=-.45+Math.floor(i/3)%2*.85;
+  sph(boat,.42,i%2?sack:sack2,sx,sy,sz,1.05,.82,.9);cyl(boat,.07,.13,.2,sack2,sx,sy+.38,sz)}
  for(let i=0;i<3;i++)cyl(boat,.3,.27,.72,M.wood,2.05+i*.62,1.08,-.35+(i%2)*.7);
  box(boat,.85,.65,.8,M.wood,1.35,1.05,.45,0,.2,0);
  cyl(boat,.05,.07,2.5,M.darkWood,3.15,1.8,0,0,0,-.1); // tiang haluan
@@ -247,9 +249,9 @@ function drawHead(c,o){
  if(o.hair){x.fillStyle=o.hair;x.beginPath();x.ellipse(0,-104,126,52,0,Math.PI,0);x.fill();
   x.beginPath();x.ellipse(-72,-78,48,30,.4,0,7);x.fill()}
  const ex=look*17, ey=(o.lookY||0)*13, e=o.face||"tenang";
- const browY=e==="kaget"?-48:e==="fokus"?-30:-38, browA=e==="fokus"?.42:e==="kaget"?-.18:e==="lega"?-.08:.08;
+ const browY=e==="kaget"?-48:e==="fokus"?-36:-38, browA=e==="fokus"?.42:e==="kaget"?-.18:e==="lega"?-.08:.08;
  x.strokeStyle="#2b2430";x.lineCap="round";
- for(const s of[-1,1]){x.lineWidth=9;x.beginPath();x.moveTo(ex+s*20,browY+ey+(e==="fokus"?10:0));x.lineTo(ex+s*70,browY+ey-(e==="fokus"?6:2));x.stroke()}
+ for(const s of[-1,1]){x.lineWidth=9;x.beginPath();x.moveTo(ex+s*20,browY+ey+(e==="fokus"?2:0));x.lineTo(ex+s*70,browY+ey-(e==="fokus"?6:2));x.stroke()}
  // mata
  for(const s of[-1,1]){const px=ex+s*45,py=-8+ey;
   if(o.blink||e==="tawa"||e==="menguap"){x.lineWidth=6;x.beginPath();x.arc(px,py+4,17,Math.PI*1.08,Math.PI*1.92);x.stroke()}
@@ -304,7 +306,7 @@ function makeChar(cfg){
  const limbs={};
  for(const k of["aL1","aL2","aR1","aR2","lL1","lL2","lR1","lR2"]){
   const o=cyl(g,k[0]==="a"?.032:.038,k[0]==="a"?.028:.032,1,ink,0,-9,0,0,0,0,8);limbs[k]=o}
- const handL=sph(g,.085,mat(0xf6e3c8),0,-9,0,1,1.12,.7), handR=sph(g,.085,mat(0xf6e3c8),0,-9,0,1,1.12,.7);
+ const handL=sph(g,.105,mat(0xf6e3c8),0,-9,0,1,1.12,.7), handR=sph(g,.105,mat(0xf6e3c8),0,-9,0,1,1.12,.7);
  const footL=sph(g,.13,mat(0x33261d),0,-9,0,1.5,.5,.8), footR=sph(g,.13,mat(0x33261d),0,-9,0,1.5,.5,.8);
  // bayangan kontak lembut
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.55,20),new THREE.MeshBasicMaterial({color:0x2c2a20,transparent:true,opacity:.2,depthWrite:false}));
@@ -350,7 +352,7 @@ function pose(c,x,y,z,o={}){
  return c;
 }
 const keeper=makeChar({color:0x2e5d8f,hat:"penjaga",scarf:true,belt:true,buttons:true});
-const captain=makeChar({color:0x8a5a34,hat:"caping",vest:0x5d6e46,belt:true,beard:true});
+const captain=makeChar({color:0x8a5a34,hat:"caping",belt:true,beard:true});
 const crowdCfg=[
  {color:0xb9543e,hat:"syal",hatC:0xe0a83c,scale:.92},{color:0x5d7d5a,hat:"flat",scale:1},
  {color:0x7a4d78,hair:"#33262e",scale:.86},{color:0xc7a24a,hat:"flat",hatC:0x37414a,scale:.96},
@@ -394,7 +396,7 @@ function keeperWheel(a,t,o={}){
  const peg=ang=>V(wheelC.x+Math.cos(ang+a)*1.18,wheelC.y+Math.sin(ang+a)*1.18,wheelC.z+.5);
  const lean=.14+Math.sin(a*2)*.1;
  pose(keeper,2.68+Math.sin(a)*.12,4.79,-2.68,{t,face:"fokus",blink:blink(t),mouth:.35+Math.abs(Math.sin(t*4))*.5,
-  lean,tilt:.08,look:1,lookY:-.2,handL:peg(Math.PI),handR:peg(Math.PI*.75),
+  lean,tilt:.08,look:1,lookY:-.2,handL:peg(Math.PI),handR:peg(Math.PI*.5),
   footL:[-.46,0,.08],footR:[.38,0,-.05],bendL:.14,bendR:.14,...o});
 }
 function keeperBeam(g,t,u,o={}){
@@ -407,7 +409,7 @@ function keeperBeam(g,t,u,o={}){
 }
 function keeperLever(a,t,o={}){
  const e=setLever(a);
- pose(keeper,-3.05+Math.cos(a)*.35,4.79,-2.9,{t,face:"fokus",blink:blink(t),mouth:.45,
+ pose(keeper,e.x+.82,4.79,-2.75,{t,face:"fokus",blink:blink(t),mouth:.45,
   lean:.18-Math.sin(a)*.12,crouch:(1-Math.sin(a))*.14,look:-.6,
   handL:e.clone().add(V(-.09,-.05,0)),handR:e.clone().add(V(.07,.06,.05)),
   footL:[-.44,0,.08],footR:[.42,0,-.04],bendL:.13,bendR:.13,...o});
@@ -457,7 +459,7 @@ function shot(i,u,t){
   captainOn(t,{face:"kaget",mouth:.6,look:1,tilt:-.1+Math.sin(t*2)*.08,lean:.08,
    handR:V(boatX-2.72,boatY+1.65,.55),handLl:[-.8,1.35,.2]});
   pose(keeper,4.9,4.79,-3.2,{t,face:"bangga",blink:blink(t),look:-1,handRl:[.7,1.0,.15]});
-  camMove(u,[-4.5,3.4,8.5],[-5.5,4.6,12.5],[-1.4,2.3,0],[-.4,2.8,0],44);
+  camMove(u,[-5.5,3.8,10.5],[-6.5,5.0,14.5],[-1.2,2.5,0],[-.2,2.9,0],44);
  } else if(i===2){ // crane ungkap bukit dua tingkat
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(1.95,2.25,e),t);setBoat(0,waterY,t,.3);flow=.5;
   captainOn(t,{face:"kaget",look:1});
@@ -484,14 +486,14 @@ function shot(i,u,t){
   const op=lerp(1,.07,e); setGate(gateLow,op);setGate(gateUp,0);setWater(.3,t);setBoat(0,.3,t,.15);
   captainOn(t,{face:"tenang",look:-1});
   const b=keeperBeam(gateLow,t,u);
-  camMove(u,[b.x-3.2,7.4,7.5],[b.x-2.4,7.1,8.6],[-6.4,4.9,-2.4],[-6.8,4.7,-2.2],43,"aksi");
+  camMove(u,[-0.5,8.2,13.5],[-1.5,7.6,14.5],[-7.2,4.0,-1.5],[-7.2,3.9,-1.5],46,"aksi");
  } else if(i===6){ // hentakan rapat, kamera diam
   setGate(gateLow,lerp(.07,0,S(u,0,.35)));setGate(gateUp,0);setWater(.3,t);setBoat(0,.3,t,.1);
   captainOn(t,{face:"tenang",look:-1});
   if(u<.45)keeperBeam(gateLow,t,u*.4);
   else pose(keeper,-8.9,4.79,-2.55,{t,face:"lega",blink:blink(t),mouth:.2,look:1,tilt:.06,
    handLl:[-.7,1.05,.1],handRl:[.72,1.2,.15]});
-  camMove(u,[-11,7.2,9.5],[-11,7.2,9.5],[-6.6,4.4,-1.5],[-6.6,4.4,-1.5],44,"diam");
+  camMove(u,[-1.0,7.6,13],[-1.0,7.6,13],[-7.3,4.2,-1.5],[-7.3,4.2,-1.5],45,"diam");
  } else if(i===7){ // tuas katup bawah ditarik turun
   setGate(gateLow,0);setGate(gateUp,0);setWater(.3,t);setBoat(0,.3,t,.1);
   captainOn(t,{face:"tenang",look:-.5});
@@ -521,7 +523,7 @@ function shot(i,u,t){
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(.85,1.25,e),t);setBoat(0,waterY,t,1);flow=1;
   captainOn(t,{face:"kaget",look:1,lean:Math.sin(t*3)*.1,handRl:[.75,.75,.35],handLl:[-.7,.8,.3]});
   pose(keeper,3.4,4.79,-3.1,{t,face:"bangga",blink:blink(t),look:-.5,lookY:1});
-  camMove(u,[-3,19,10],[2,17,11],[0,1,0],[.5,1.2,0],47);
+  camMove(u,[-2.5,16.5,8.5],[1.5,15.5,9.5],[0,1,0],[.5,1.2,0],44);
  } else if(i===13){ // pintu atas tertutup, permukaan naik sejajar kamera
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(1.25,1.85,e),t);setBoat(0,waterY,t,.5);flow=.85;
   captainOn(t,{face:"tenang",look:1});
@@ -529,7 +531,7 @@ function shot(i,u,t){
   pose(keeper,4.7,4.79,-2.85,{t,face:"bangga",blink:blink(t),mouth:talk(t)*.6,look:pat?1:-.7,
    handR:pat?V(5.95,5.72,-2.55):undefined,handRl:pat?undefined:[.4,.65,.3],
    handLl:pat?[-.65,1.0,.1]:[-.95,1.15,.25],lean:pat?.12:-.06});
-  camMove(u,[-6,3.0,13.5],[-6,3.9,13.5],[1.2,2.6,0],[1.2,3.2,0],46,"aksi");
+  camMove(u,[-6,3.6,13.5],[-5.4,3.9,13.5],[1.2,2.9,0],[1.2,3.1,0],46,"aksi");
  } else if(i===14){ // CU nakhoda menggeleng, tak ada mesin
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(1.85,2.12,e),t);setBoat(0,waterY,t,.35);flow=.7;
   captainOn(t,{face:"kaget",tilt:Math.sin(t*4.2)*.14,look:Math.sin(t*4.2),mouth:.4,
@@ -540,11 +542,11 @@ function shot(i,u,t){
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(2.12,2.62,e),t);setBoat(0,waterY,t,.3);flow=.75;
   captainOn(t,{face:"lega",mouth:.3,look:1,tilt:.06,handRl:[.7,.8,.3],handLl:[-.68,.85,.25]});
   pose(keeper,2.6,4.79,-3.1,{t,face:"tenang",blink:blink(t),look:-.6,lookY:.6});
-  camMove(u,[-7.5,3.4,12],[-7.5,4.6,12.5],[.2,2.9,0],[.2,3.7,0],45,"aksi");
+  camMove(u,[-7.5,4.2,12.5],[-6.8,4.5,12.5],[.2,3.2,0],[.2,3.4,0],45,"aksi");
  } else if(i===16){ // ECU tanda dinding, kamera terkunci, benda bergerak
-  setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(2.62,2.88,e),t);setBoat(.4,waterY,t,.2);flow=.55;
+  setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(2.62,2.88,e),t);setBoat(-1.6,waterY,t,.2);flow=0;
   captain.g.visible=false;keeper.g.visible=false;
-  camMove(u,[.4,3.6,7.2],[.4,3.6,7.2],[3.55,2.6,-1.4],[3.55,2.6,-1.4],41,"diam");
+  camMove(u,[1.2,3.3,6.2],[1.2,3.3,6.2],[3.4,2.4,-1.7],[3.4,2.4,-1.7],41,"diam");
  } else if(i===17){ // menunggu: menguap, anjing, air naik di latar
   setGate(gateLow,0);setGate(gateUp,0);setWater(lerp(2.88,2.97,e),t);setBoat(0,waterY,t,.15);flow=.3;
   captainOn(t,{face:"lega",look:1});
@@ -589,7 +591,7 @@ function shot(i,u,t){
   flow=1;flowDir=-1;
   captainOn(t,{face:"kaget",look:-1,lean:Math.sin(t*3)*.08,handRl:[.75,.78,.35],handLl:[-.72,.82,.3]});
   pose(keeper,-2.6,4.79,-3.0,{t,face:"bangga",blink:blink(t),look:-.4,lookY:.8,handRl:[.8,1.3,.2]});
-  camMove(u,[-7.5,6.2,13.5],[-7.5,4.4,13.5],[.2,3.8,0],[.2,2.4,0],46,"aksi");
+  camMove(u,[-7.5,5.4,13.5],[-6.8,5.0,13.5],[.2,3.2,0],[.2,3.0,0],46,"aksi");
  } else if(i===23){ // tangan kosong, tertawa
   setGate(gateLow,0);setGate(gateUp,0);setWater(.85,t);setBoat(0,.85,t,.15);
   captainOn(t,{face:"lega",look:1});
@@ -602,13 +604,13 @@ function shot(i,u,t){
  } else { // 24 sore: berjalan pergi, anjing mengikuti, perahu menjauh
   skyDay.visible=false;skySet.visible=true;scene.fog.color.set(0xe0b08a);
   sun.color.set(0xffc07a);sun.intensity=2.35;
-  setGate(gateLow,1);setGate(gateUp,0);setWater(.3,t);setBoat(lerp(-8.5,-14,e),.3,t,.2);
+  setGate(gateLow,1);setGate(gateUp,0);setWater(.3,t);setBoat(lerp(-6.5,-10,e),.3,t,.2);
   captainOn(t,{face:"lega",look:-1,handRl:[.8,2.1+Math.sin(t*6)*.13,.15]});
   const kx=lerp(-1,4.6,e);
   pose(keeper,kx,4.79,-3.0,{t,face:"lega",blink:blink(t),look:1,walk:u*22,walkAmp:.44,lean:.07,
    handLl:[-.68,1.08+Math.sin(u*22)*.22,.15],handRl:[.68,1.08-Math.sin(u*22)*.22,.15]});
   showDog(kx-1.5,4.79,-2.7,t,1,1); showCrowd(t,"lambai",10.8);
-  camMove(u,[-6,7.5,17],[-11,12,30],[0,3.4,0],[0,3.6,-1],51);
+  camMove(u,[-7,8,19],[-13,12.5,32],[-2,3.4,0],[-2.5,3.6,-1],51);
  }
  effects(t);
 }
