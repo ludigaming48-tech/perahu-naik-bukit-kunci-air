@@ -1,0 +1,11 @@
+{
+  "name": "perahu-naik-bukit-kunci-air",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Video stickman kunci air dari kode, 1080x1920 30 fps",
+  "dependencies": {
+    "puppeteer": "24.43.1",
+    "three": "0.180.0"
+  }
+}

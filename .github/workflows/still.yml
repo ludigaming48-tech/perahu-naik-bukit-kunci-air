@@ -1,0 +1,33 @@
+name: Render still kunci air
+on:
+  workflow_dispatch:
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation fonts-noto-core jq
+      - run: npm install --no-audit --no-fund
+      - name: Render chunk ${{ matrix.chunk }}
+        run: |
+          export TIMES=$(jq -c '[to_entries[] | select(.key % 6 == ${{ matrix.chunk }}) | .value.t]' tools/daftar.json)
+          echo "$TIMES"
+          OUT=out/still node tools/render-frames.mjs
+          ls -l out/still
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still-${{ matrix.chunk }}
+          path: out/still/
+          retention-days: 7
+          if-no-files-found: error
